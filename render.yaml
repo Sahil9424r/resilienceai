@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: resilienceai
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false          # set manually in Render dashboard
+      - key: EMBEDDING_MODEL
+        value: models/gemini-embedding-001
+      - key: GENERATION_MODEL
+        value: gemini-2.5-flash
+      - key: TOP_K
+        value: "3"
+      - key: DOCS_DIR
+        value: docs
+      - key: DATA_DIR
+        value: data
+      - key: CHROMA_DIR
+        value: chroma_db

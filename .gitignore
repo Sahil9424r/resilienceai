@@ -1,0 +1,28 @@
+# Secrets — never commit
+.env
+
+# Virtual environments
+myenv/
+.venv/
+venv/
+env/
+
+# Vector store (rebuilt on startup)
+chroma_db/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Output files
+results.csv
+
+# OS files
+.DS_Store
+Thumbs.db
