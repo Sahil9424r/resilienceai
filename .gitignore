@@ -7,8 +7,8 @@ myenv/
 venv/
 env/
 
-# Vector store (rebuilt on startup)
-chroma_db/
+# Vector store — committed to repo so Vercel can load it without ingest
+# chroma_db/  <-- intentionally included in git for Vercel deployment
 
 # Python cache
 __pycache__/

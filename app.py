@@ -23,16 +23,23 @@ _collection = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    """
+    Load the pre-built ChromaDB vector store on startup.
+    On Vercel the chroma_db/ folder is committed to git and loaded instantly.
+    On other platforms it falls back to building from scratch if missing.
+    """
     global _collection
-    chroma_ready = os.path.exists(CHROMA_DIR) and os.listdir(CHROMA_DIR)
+    chroma_ready = os.path.exists(CHROMA_DIR) and any(os.scandir(CHROMA_DIR))
     if chroma_ready:
-        print("[startup] Loading existing vector store...")
+        print("[startup] Loading existing vector store from chroma_db/...")
         _collection = load_vector_store()
+        print("[startup] Ready.")
     else:
-        print("[startup] Vector store not found — running ingest...")
+        print("[startup] chroma_db/ not found — building vector store from docs/...")
         chunks = get_chunks()
+        print(f"[startup] Embedding {len(chunks)} chunks via Gemini API...")
         _collection = build_vector_store(chunks)
-        print("[startup] Vector store ready.")
+        print("[startup] Vector store built and ready.")
     yield
 
 
